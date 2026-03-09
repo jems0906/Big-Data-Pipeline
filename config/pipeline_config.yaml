@@ -1,0 +1,36 @@
+kafka:
+  bootstrap_servers: "localhost:9092"
+  topics:
+    events: "user-events"
+    enriched: "enriched-events"
+    dead_letter: "dead-letter-queue"
+  consumer_group: "analytics-pipeline"
+
+minio:
+  endpoint: "localhost:9000"
+  access_key: "minioadmin"
+  secret_key: "minioadmin"
+  bucket: "analytics-data"
+  secure: false
+
+spark:
+  app_name: "BigDataPipeline"
+  master: "local[*]"
+  streaming:
+    checkpoint_location: "/tmp/spark-checkpoint"
+    trigger_interval: "10 seconds"
+  batch:
+    batch_size: 10000
+
+pipeline:
+  retry:
+    max_attempts: 3
+    backoff_factor: 2
+    max_backoff: 60
+  monitoring:
+    metrics_port: 8000
+    log_level: "INFO"
+  storage:
+    format: "parquet"
+    compression: "snappy"
+    partition_by: ["date", "hour"]
