@@ -330,19 +330,3 @@ MIT License - feel free to use for learning and portfolio purposes.
 ## 🤝 Contributing
 
 This is a portfolio project, but suggestions and improvements are welcome!
-
-## 📧 Contact
-
-Built by a Senior Software Engineer demonstrating expertise in:
-- Big Data Engineering
-- Platform Reliability Engineering
-- Distributed Systems
-- Real-time Analytics
-
----
-
-**⚡ Quick Start Command:**
-```powershell
-# One-liner to start everything (after docker-compose up)
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "python src/producers/event_generator.py"
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "python src/api/app.py"
